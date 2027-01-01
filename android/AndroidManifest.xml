@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pk.ayansgames.lahoredash.voices" android:versionCode="4" android:versionName="1.3">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <application android:label="Lahore Dash 1.3" android:icon="@mipmap/launcher" android:roundIcon="@mipmap/launcher" android:theme="@style/DashTheme" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:appCategory="game" android:supportsRtl="false" android:enableOnBackInvokedCallback="false">
+    <activity android:name="pk.ayansgames.lahoredash.RunActivity" android:exported="true" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
