@@ -1,0 +1,417 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Lahore Dash</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#241738;color:white;overflow:hidden;font:bold 16px monospace}canvas{width:100vw;height:100dvh;image-rendering:auto;display:block}button,#stats{font:inherit;color:white;background:#2b1b43;border:3px solid #180f30;box-shadow:inset 0 3px #ffffff32,0 4px #150f29;border-radius:9px;padding:10px 14px}button{cursor:pointer}button:hover{filter:brightness(1.16)}button:active{transform:translateY(3px)}#stats,#top,#foot,#label,#action,#title{position:absolute}#stats,#top{top:3%;display:flex;gap:12px;align-items:center}#stats{left:3%;color:#ffda60}#top{right:3%}#top button{width:46px;height:44px;padding:7px}#title,#label,#foot,#action{left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}#action{top:79%;background:#12bc7a;border:4px solid #201532;box-shadow:inset 0 5px #67f5a6,inset 0 -6px #06835f,0 5px #201532;font:1000 clamp(19px,3.4vh,34px) Arial;letter-spacing:1px;text-shadow:0 3px #056951;width:min(67vw,32vh);height:9vh;min-height:42px}#label{top:36%;background:#281940;padding:5px 11px;border-radius:4px;font-size:clamp(12px,2vh,19px)}#label:after{content:'';position:absolute;top:100%;left:45%;border:7px solid transparent;border-top-color:#281940}#foot{bottom:3%;font-size:clamp(11px,2vh,17px);text-shadow:1px 2px 2px #170d2a;background:#221535cc;padding:8px 14px;border-radius:6px}#title{top:19%;text-shadow:0 4px #241531;font:1000 min(10vw,8vh) Arial;color:#ffe16d}small{display:block;color:white;font: bold min(5vw,3vh) monospace;margin-top:10px}svg{width:100%;height:100%;stroke:white;fill:none;stroke-width:2.4} [hidden]{display:none!important}
+#logo{position:absolute;top:6%;left:50%;transform:translateX(-50%) rotate(-5deg) skew(-8deg);font:1000 min(10vh,15vw)/.86 Arial,sans-serif;letter-spacing:-.065em;text-align:center;color:white;-webkit-text-stroke:.085em #231b44;paint-order:stroke fill;text-shadow:0 .075em #7063ac,0 .12em #231b44,0 .15em #231b44}#logo b{display:block;color:#ffdb3b;font-size:1.42em;text-shadow:0 .06em #eb6533,0 .11em #231b44}#action{border-radius:15px;transform:translateX(-50%) skew(-5deg)}@media(max-aspect-ratio:4/5){#logo{top:12%}} #ride,#notice{position:absolute;bottom:4%;font-size:clamp(12px,2vh,17px)}#ride{right:3%;background:#067566;border-color:#15203e}#notice{top:13%;bottom:auto;left:50%;transform:translateX(-50%);text-align:center;background:#1c193ade;padding:8px 14px;border-radius:12px;white-space:nowrap;color:#ffdf74}#notice:empty{display:none}
+#label{top:35%}#foot{max-width:98%;white-space:normal;width:max-content}#stats{font-size:clamp(12px,2vh,17px)}
+#logo{font:1000 min(8.4vh,13vw)/.87 Arial,sans-serif;top:5%;transform:translateX(-50%) skew(-7deg) rotate(-3deg);letter-spacing:-.06em;color:#fffae0;text-shadow:0 .057em #ba9251,0 .13em #152527,0 .19em .2em #2420217f;-webkit-text-stroke:.092em #142628}#logo b{color:#ffcd56;text-shadow:0 .06em #b8571f,0 .095em #192322,0 .14em .2em #24202170}#label{top:36%;background:#132222e6;color:#ffe6ac;letter-spacing:.08em;padding:5px 14px;text-transform:uppercase;font:bold 1.55vh Arial}#label:after{border-top-color:#132222e6}button,#stats,#foot,#notice{background:#101e22e6;border:1px solid #f9de9866;box-shadow:0 3px 10px #0003;border-radius:5px;font-family:Arial,sans-serif}#action{background:linear-gradient(160deg,#ffdf7a,#f3a83f);border:2px solid #ffeb96;box-shadow:0 5px #7b421e,0 8px 18px #100e0ac9;text-shadow:none;color:#161c20;border-radius:5px;letter-spacing:.06em}#ride{background:#134039ec;border-color:#daa350}#foot{padding:9px 18px}@media(max-aspect-ratio:4/5){#logo{top:11%}#label{top:37%}}
+</style><link rel="stylesheet" href="pads.css"><button id=ride hidden>Skateboard · B</button><div id=notice></div><div id=logo>LAHORE<b>DASH</b></div>
+<canvas id=c></canvas><div id=stats></div><div id=caption lang="ur" dir="rtl" hidden></div>
+<dialog id=sounds aria-label="Lahore soundboard">
+<button id=closeSounds aria-label="Close soundboard">✕</button>
+<h2>Lahore Soundboard</h2>
+<p class="total">111 recordings · 53 spoken clips and 58 effects</p>
+<div id="tools"><label><input type=checkbox id=talk> Reactions</label><select id="packMode" aria-label="Reaction mix"><option value="mix">All voices</option><option value="fun">Memes only</option><option value="politics">Politicians</option></select>
+<button id=shuffle>Shuffle</button><button id=stopClip disabled>Stop</button></div>
+<div id=line dir=auto aria-live=polite>Tap a clip to listen</div>
+<div id=sections aria-label="Sound categories"></div>
+<div id=clipScroll>
+<h3 id=sectionTitle></h3><div class=pads id=clipGrid></div>
+<details id="credits"><summary>Recording credits and licences</summary>
+<p>All meme buttons play recorded speech. These excerpts come from unrelated interviews, events and comedy clips. No endorsement is implied. Recordings have been excerpted, levelled and converted to MP3.</p>
+<p>Oh my God, Zaahir hai and Ek din woh phir pakri jaati hai · BBC News اردو, Churails — Casual conversation with the cast of the new web series · CC BY 3.0.</p>
+<p class="source">https://commons.wikimedia.org/wiki/File:Churails-_Casual_conversation_with_the_cast_of_the_new_web_series_-_BBC_URDU.webm</p>
+<p>Haaa.wav and Haa Chorus.wav · rjsaqibsheikh · CC BY 3.0 · https://freesound.org/s/245051/ and https://freesound.org/s/245052/</p>
+<p>Urdu storytelling excerpts · patnaee mahavra, credited as maqsood5 on Freesound · CC0 1.0 · https://freesound.org/s/410943/</p>
+<p>Asif Ali Zardari · Charlie Rose, 8 May 2009 · https://archive.org/details/Charlie-Rose-2009-05-08</p>
+<p>Nawaz Sharif · VOA Urdu · https://www.urduvoa.com/a/pakistan-nawaz-sharif-nab-chairman-resignation-demand/4387946.html and https://www.urduvoa.com/a/nawaz-sharif-interview-with-qamar-abbas-jafri/1610544.html</p>
+<p>Bilawal Bhutto Zardari · U.S. Department of State · https://archive.org/details/yt_BR0KVHYXN5I</p>
+<p>Short spoken meme excerpts from Myinstants. Source links identify recordings. All rights remain with their respective owners.</p>
+<ul><li>https://www.myinstants.com/en/instant/peeche-dekho-peeche-90990/</li><li>https://www.myinstants.com/en/instant/heavy-driver-70304/</li><li>https://www.myinstants.com/en/instant/chai-pi-lo-friends-19438/</li><li>https://www.myinstants.com/en/instant/aree-bas-kar-bhai-76768/</li><li>https://www.myinstants.com/en/instant/oo-bas-karo-bhai-6873/</li><li>https://www.myinstants.com/en/instant/pakistan-68999/</li><li>https://www.myinstants.com/en/instant/i-love-pakistan-19451/</li><li>https://www.myinstants.com/en/instant/pakistan-in-the-bag-33812/</li><li>https://www.myinstants.com/en/instant/maryam-nawaz-72861/</li></ul>
+<p>Imran Khan · Prime Minister Imran Khan’s Exclusive Interview On 92 News HD Hard Talk Pakistan With Moeed Pirzada, 14 September 2020. Short excerpts selected from the original recording, trimmed, levelled, converted to mono and encoded as MP3. No words were rearranged.</p>
+<p>CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/</p>
+<p class="source">https://commons.wikimedia.org/wiki/File:Prime_Minister_Imran_Khan%27s_Exclusive_Interview_On_92_News_HD_Hard_Talk_Pakistan_With_Moeed_Pirzada.webm</p>
+<p>Recorded effects and tabla samples · CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/</p>
+<p>Clips trimmed and mixed for play. The original percussion backing uses individual tabla strokes.</p>
+<ul><li>ambience street Pakistan Thar Desert Town Horns cars crowds .aif by ghettodrone · freesound.org/s/132073/</li><li>Skateboard ride ollie then stop lift board.wav by visionear · freesound.org/s/540777/</li><li>skateboard_ride.wav by PHetish · freesound.org/s/398883/</li><li>Train Horn by sama66 · freesound.org/s/539919/</li><li>Single Goat Bleating 2x by Kinoton · freesound.org/s/581240/</li><li>Clink.ogg by egomassive · freesound.org/s/536780/</li><li>Crowd cheer.wav by BeeProductive · freesound.org/s/430046/</li><li>Small Crowd Laughing by snakebarney · freesound.org/s/138112/</li><li>Referee whistle blow, gymnasium.wav by SpliceSound · freesound.org/s/218318/</li><li>Coin_Drop_With_Coins by Mediasaur · freesound.org/s/788073/</li><li>Car Brakes sqeak screech squeal stop.wav by WavJunction.com · freesound.org/s/456764/</li><li>Indian Auto rickshaw, start leave and approach by Kriaa · freesound.org/s/353664/</li><li>tabla_na.wav by Ninad_P · freesound.org/s/418377/</li><li>tun_3.wav by mmiron · freesound.org/s/130420/</li><li>Truck_horns.aif by ikbenraar · freesound.org/s/570603/</li><li>Motorcycle Kickstart and Rev by bone666138 · freesound.org/s/202809/</li><li>Old school bicycle bell by cabled_mess · freesound.org/s/758067/</li><li>Steam-Train Molli - with whistle and arrival by 7z7 · freesound.org/s/277496/</li><li>steam_locomotive_close.aif by Heigh-hoo · freesound.org/s/9922/</li><li>Commuter Train. by Tom_Kaszuba · freesound.org/s/660840/</li><li>car_horn-2x.mp3 by zerolagtime · freesound.org/s/66586/</li><li>Hooded Crow: Cawing by Mish7913 · freesound.org/s/741366/</li><li>Chicken by D4XX · freesound.org/s/607245/</li><li>Rooster Crowing by LoafDV · freesound.org/s/385820/</li><li>Donkey braying in a field in the mountain of the High Atlas, Morocco. by felix.blume · freesound.org/s/152938/</li><li>laugh7.wav by ondrosik · freesound.org/s/207797/</li><li>Crazy man&#x27;s laugh by quavosh · freesound.org/s/670840/</li><li>crowd booing by HowardV · freesound.org/s/264378/</li><li>Applause, small audience by nervousneal · freesound.org/s/500977/</li><li>MaleVoiceWoohoo.wav by melisandepope · freesound.org/s/557125/</li><li>small crowd gasp shock surprise by HowardV · freesound.org/s/264376/</li><li>Ollie.wav by BlackNeon1234 · freesound.org/s/348321/</li><li>Skateboard_Ollie_Pop_Shove-It.wav by mbezzola · freesound.org/s/105076/</li><li>Skateboard rolling down concrete ramp.wav by Bruno_Garcez · freesound.org/s/243765/</li><li>skateboard grinding on concreate slab.wav by 21100495 · freesound.org/s/655372/</li><li>Skateboard Metal Grinding.2.wav by rokenjocu · freesound.org/s/262084/</li><li>Coin Bag Jangling Shake.wav by ralph.whitehead · freesound.org/s/565700/</li><li>coin(s) spin drop.wav by Yuval · freesound.org/s/197214/</li><li>Coin sounds by Breviceps · freesound.org/s/458399/</li><li>Cup Stir Making Tea.wav by Glitchedtones · freesound.org/s/322393/</li><li>Tea_Stir.wav by sidequesting · freesound.org/s/494083/</li><li>smashing glass.wav by mgamabile · freesound.org/s/440773/</li><li>crate_break1 by K-Forces · freesound.org/s/856628/</li><li>Whoosh by qubodup · freesound.org/s/60013/</li><li>Whoosh - Thin wand Bamboo stick - OS ST 2 by Sadiquecat · freesound.org/s/855728/</li><li>Footsteps Running On Concrete Floor Fast Pace.wav by ralph.whitehead · freesound.org/s/565708/</li><li>Jump_Landing_Wood_01.wav by IPaddeh · freesound.org/s/422857/</li><li>Feet Landing On Ground by elynch0901 · freesound.org/s/464489/</li><li>Cricket ball bouncing on a bat.wav by GH0STY_XD · freesound.org/s/594342/</li><li>metal_pipes_collision.wav by Mihacappy · freesound.org/s/848209/</li><li>Water splash by nilbul · freesound.org/s/404829/</li><li>Railway Crossing Warning Bell / Signal by mycompasstv · freesound.org/s/457125/</li><li>Applause - One person solo by Vrymaa · freesound.org/s/734612/</li><li>metal whistle.wav by strongbot · freesound.org/s/568995/</li><li>Single Dog Bark by kwahmah_02 · freesound.org/s/277058/</li><li>small crowd cheering by HowardV · freesound.org/s/264377/</li><li>Gasp 1 with surprise.wav by jayfrosting · freesound.org/s/333412/</li></ul></details></div></dialog>
+<dialog id="wardrobe" aria-label="Store">
+ <header><h2>Store</h2><span id="funds"><i>★</i><b id="balance"></b></span><button id="leaveShop" aria-label="Close store">✕</button></header>
+ <div id="tabs"><button id="heroTab">Characters</button><button id="deckTab">Skateboards</button><span id="count"></span></div>
+ <div id="inventory">
+  <section id="showcase">
+   <div id="plinth"><canvas id="heroView" width="480" height="550"></canvas></div>
+   <div id="inspection"><h3 id="previewName"></h3><p id="previewRole"></p><button id="purchase"></button><div id="storeHint" role="status"></div></div>
+  </section>
+  <div id="rack"></div>
+ </div>
+</dialog>
+<div id="pace" hidden></div>
+<div id=top><button id="storeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20L22 21H2Z M8 10V6a4 4 0 0 1 8 0v4"/></svg>Store</button><button id=soundsBtn>Soundboard</button><button id=sound aria-label="Toggle sound"></button><button id=pause hidden aria-label="Pause">Ⅱ</button></div><div id=title></div><div id=label>Abdullah</div><button id=action>▶ PLAY</button><div id=foot>← → Move &nbsp; ↑ Jump &nbsp; ↓ Slide</div>
+<script src="art.js"></script><script src="scene.js"></script><script src="catalog.js"></script><script src="outfits.js"></script><script src="prints.js"></script><script src="course.js"></script><script src="store.js"></script><script src="deck.js"></script><script src="reactions.js"></script><script src="soundboard.js"></script><script src="runner.js"></script><script>
+const $=id=>document.getElementById(id),c=$('c');let g=c.getContext('2d',{alpha:false,willReadFrequently:true});const ink='#211638',gold='#ffcc3e',white='#fff8df',green='#13866b';
+let W,H,X,Y,L,mode='home',d=0,n=0,l=0,x=0,j=0,s=0,next=0,items=[],best=0,time=0,muted=false,ctx;
+try{best=+localStorage.lahoreBest||0}catch{}
+let F,C,A,B,home
+const touchMode=matchMedia('(pointer:coarse)').matches,maxRender=touchMode?920:1080
+let renderLimit=maxRender,samples=0,elapsed=0,lightRender=false,quickWindows=0
+function resize(){
+ const vh=Math.max(1,innerHeight),vw=Math.max(1,innerWidth),ratio=vw/vh
+ const limit=mode==='home'?Math.min(1440,Math.sqrt(2700000/ratio)):Math.min(renderLimit,Math.sqrt(1950000/ratio))
+ const h=Math.max(1,Math.round(Math.min(limit,vh*(devicePixelRatio||1)))),w=Math.max(1,Math.round(h*ratio))
+ if(H!==h||W!==w){H=c.height=h;W=c.width=w;X=W/2;L=3.5}
+ $('foot').innerText=touchMode?'Swipe to move, jump or slide':'← → Move    ↑ Jump    ↓ Slide    B Skateboard'
+}
+function adjustQuality(dt){
+ if(dt<=0)return
+ elapsed+=dt
+ if(++samples<32)return
+ const average=elapsed/samples
+ samples=elapsed=0
+ if(average>.034){
+  quickWindows=0;lightRender=true
+  if(H>540){renderLimit=Math.max(540,Math.round(H*.84));resize()}
+ }else if(average<.0205){
+  if(++quickWindows>=8){
+   quickWindows=0;renderLimit=Math.min(maxRender,renderLimit+65);lightRender=false;resize()
+  }
+ }else quickWindows=0
+}
+onresize=resize;resize()
+function updateLabel(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value}
+const sides=[-1,1],dark='#20233b',cream='#fff3cb',red='#ef4536',teal='#08715b',blue='#284662'
+function path(k,p){g.beginPath();for(let v of p)g.lineTo(...v);g.closePath();g.fillStyle=k;g.fill()}
+function rect(a,b,w,h,k){g.fillStyle=k;g.fillRect(a,b,w,h)}
+function oval(a,b,w,h,k){g.fillStyle=k;g.beginPath();g.ellipse(a,b,w,h,0,0,7);g.fill()}
+function text(t,a,b,h,k){g.fillStyle=k;g.font='900 '+h+'px Arial';g.textAlign='center';g.fillText(t,a,b)}
+function p(a,b,z){return [X+(a-A)*F/z,Y+(C-b)*F/z]}
+function box(a,b,z,w,h,len,k,side,top){
+if(z+len<.5)return
+let q=z+len;z=Math.max(.45,z);let u=a-w/2,v=a+w/2,m=b+h
+let [left,base]=p(u,b,z),[right,high]=p(v,m,z)
+if((left>W&&p(u,m,q)[0]>W)||(right<0&&p(v,m,q)[0]<0))return
+if(u>A||v<A){let e=u>A?u:v;path(side||k,[p(e,b,z),p(e,m,z),p(e,m,q),p(e,b,q)])}
+if(m<C)path(top||k,[p(u,m,z),p(v,m,z),p(v,m,q),p(u,m,q)])
+rect(left,high,right-left,base-high,k)
+}
+function face(a,b,z,fn){if(z<.6)return;g.save();g.translate(...p(a,b,z));g.scale(F/z,F/z);fn();g.restore()}
+function floor(a,z,w,len,k,h=0){if(z+len<1)return;let q=z+len;z=Math.max(1,z);path(k,[p(a-w/2,h,z),p(a+w/2,h,z),p(a+w/2,h,q),p(a-w/2,h,q)])}
+function glow(a,b,r,k){let grad=g.createRadialGradient(a,b,0,a,b,r);grad.addColorStop(0,k);grad.addColorStop(1,k.slice(0,7)+'00');rect(a-r,b-r,2*r,2*r,grad)}
+function vertical(a,b,k,v){let grad=g.createLinearGradient(0,a,0,b);grad.addColorStop(0,k);grad.addColorStop(1,v);return grad}
+function shadow(a,h,z){face(a,h,z,()=>{g.save();g.scale(1,.28);glow(.16,0,1.11,'#1a1234df');oval(.07,0,.45,.31,'#1c143650');g.restore()})}
+const music=new Audio('dhol.mp3');music.loop=true;music.volume=.38
+let magnet=0,turn=0,duck=0,velocity=0,camX=0,anim=0;let spark=0,board=0,cool=0,jetEnd=0,alt=0,vy=0,cam=0,copX=0,inv=0,ground=0,phase=0,roofCoins=0,serial=0,alertTime=0
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fly=()=>jetEnd>d
+function gradient(a,b,...colors){let k=g.createLinearGradient(a,0,b,0);colors.forEach((c,i)=>k.addColorStop(i/(colors.length-1),c));return k}
+function round(a,b,w,h,r,k){g.beginPath();g.roundRect(a,b,w,h,r);g.fillStyle=k;g.fill()}
+function line(k,w,...v){g.strokeStyle=k;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.stroke()}
+function shape(k,v){g.fillStyle=k;g.fill(new Path2D(v))}
+function pack(){
+for(let u of sides){
+let a=u*24
+if(fly()){oval(a,29,8,16+Math.random()*16,'#ff721c');oval(a,24,5,15+Math.random()*9,'#ffe774')}
+round(a-8,-31,16,49,8,gradient(a-8,a+8,'#b92e22','#ff7433','#ef3620'));round(a-9,-20,18,7,2,cream);round(a-8,10,16,11,2,dark)}
+round(-18,-25,36,48,8,metal(-25,48));round(-14,-21,28,38,6,vertical(-20,15,'#00dfee','#005582'));text('▲',0,4,20,white)
+for(let u of sides){for(let y of [-17,5])bar(u*24-9,y,18,4);for(let j=0;j<3;j++)bar(u*24-7,10+3*j,14,3)}
+bar(-9,8,18,3)}
+const tint=shade
+function eyes(r){
+for(let u of sides){let m=u*14;oval(m,1,7.4,9,'#fff7ed');oval(m,2,5.4,7,vertical(-5,9,'#1e1722','#98502d'));oval(m,1,3.8,5.2,'#1c1721');oval(m-1,-1,1.9,2.4,white);line('#3d2025',3.5,m-6,-10,m,-12,m+6,-10)}
+line('#c26c42',2,-1,7,-3,11,2,11)
+shape('#752f2d','M-10 17 Q0 21 11 16 Q1 32 -10 17');shape(white,'M-8 17 Q0 20 9 17 Q0 24 -8 17')
+}
+function person(a,b,z,cop=false,r=hero,studio=false){
+let front=(home||studio)&&!cop,skate=!studio&&!front&&!cop&&board>0&&!fly(),air=!front&&!cop&&fly(),jumping=!cop&&alt>ground+.12
+let step=front?0:skate||air?0:jumping?.74:Math.sin(phase+(cop?1.4:0)),bob=studio?0:home?1.1*Math.sin(time*3):4*Math.abs(step)
+function renderPerson(){
+g.save();g.scale(.01,.01)
+if(cop)g.scale(.9,.9)
+
+g.translate(0,-bob);g.rotate(front?(studio?0:Math.sin(time*2)*.018):cop?step*.045:(l-x)*.16+step*.035)
+const cloth=cop?'#b79e71':r.cloth,shade=cop?'#70593d':tint(r.cloth,.73),skin=r.skin,hair=r.hair,coat=cop?'#1d304b':r.coat
+for(let u of sides){
+let t=step*u,k=u*(15+(skate?10:0)),heel=-9-26*Math.max(0,t)-bob*-1-(air?12:0)
+let leg=gradient(k-14,k+14,shade,cloth,cloth,shade)
+line(shade,26,u*14,-69,k+u*4,-38-t*10,k,heel-5)
+line(leg,23,u*14,-68,k+u*4,-38-t*10,k,heel-7)
+round(k-13,heel-7,27,15,7,cop?'#161c34':vertical(heel-7,heel+5,'#965339','#311c1b'));line('#c79055',.9,k-8,heel-3,k,heel+1,k+8,heel-3);round(k-12,heel+2,25,5,2,'#261930')
+if(t>.15)round(k-10,heel-4,21,8,4,'#995637')}
+g.save();g.translate(0,-116)
+for(let u of sides){
+let t=step*u,h=u*(air?68:skate?80:38+7*t),v=(air||skate)?-9:27+17*t
+let elbow=u*(skate?61:air?53:47),ey=skate?-12:9+8*t
+line(shade,23,u*26,-19,elbow,ey,h,v)
+line(gradient(u*26-13,u*26+13,shade,cloth,cloth,shade),19,u*26,-19,elbow,ey,h,v)
+oval(h,v+7,9,11,skin);oval(h-2,v+5,7,8,tint(skin,1.19))
+line(cloth,21,h,v-2,h,v+1);line('#b6b9bb',1,h-8,v+4,h+8,v+4);oval(h+u*6,v,1.4,1.4,'#af8440')}
+if(!cop){
+shape(gradient(-38,38,shade,cloth,cloth,shade),'M-28 -7 L28 -7 L37 62 Q0 72 -37 62Z')
+line(shade,2,-34,59,0,62,34,59)
+for(let j of [-22,-15,12,24])path('#8298b12e',[[j,22],[j+4,61],[j-2,55]])}
+shape(gradient(-34,34,cop?'#11162e':tint(coat,.52),cop?'#354968':tint(coat,1.28),coat),'M-16 -33 Q-37 -32 -33 -16 L-29 24 Q0 32 29 24 L33 -16 Q37 -32 16 -33 Z')
+if(cop){round(-27,20,54,29,10,gradient(-27,27,shade,cloth,shade));round(-32,17,64,9,3,'#1a1929');text('POLICE',0,1,15,'#fff');for(let u of sides)round(u*26-9,-29,18,6,2,gold)}
+else if(front){
+line(r.accent,1.5,-27,21,0,25,27,21)
+line('#083525',2,-25,-30,-11,-26,0,-20,11,-26,25,-30)
+line('#c8974a',1,-25,-31,-11,-27,0,-21,11,-27,25,-31)
+for(let u of sides){line('#00332ac0',1.2,9*u,13,24*u,10);line('#86ccb370',1,9*u,14,24*u,11)}
+line('#024032',2,0,-23,0,25);for(let m=-16;m<25;m+=11){oval(1,m+.7,2.5,2.5,'#603d1e');oval(1,m,2.3,2.3,vertical(m-2,m+2,'#fffbd0','#dc8a21'))}
+for(let u of sides)for(let m=-20;m<=14;m+=4){line('#dfad5477',.7,u*27,m,u*26,m+2)}
+path(white,[[10,-12],[15,-18],[22,-13],[24,-12]]);line('#064f47',3,10,-11,24,-11)}
+else{line('#064433',4,-24,13,24,13);round(-4,10,8,6,1,gold);oval(0,-8,10,10,white);oval(4,-11,9,9,coat);text('★',7,-7,9,white)}
+if(front)portraitBody(r)
+round(-12,-49,24,22,8,skin)
+g.translate(0,-66);g.rotate(-step*.07)
+for(let u of sides){oval(u*32,3,8,11,tint(skin,.87));oval(u*32,2,6,8,tint(skin,1.08))}
+if(front){
+shape(gradient(-34,34,tint(skin,.82),tint(skin,1.31),tint(skin,1.07)),'M-34 -13 Q-38 -40 0 -40 Q38 -40 34 -13 L31 14 Q28 35 0 36 Q-28 35 -31 14Z')
+eyes(r)
+shape(vertical(-50,0,tint(hair,1.61),tint(hair,.7)),'M-34 6 Q-45 -24 -31 -34 Q-39 -43 -40 -51 Q-23 -45 -7 -52 Q23 -65 31 -37 Q46 -31 33 7 L25 -20 Q21 -19 15 -28 Q-5 -13 -26 -21Z')
+for(let k=0;k<6;k++)shape('#b077512d','M-30 '+(-42+k*2)+' Q-17 '+(-37+k*2)+' 14 '+(-49+k*2)+' L20 '+(-48+k*2)+' Q-19 '+(-30+k*2)+' -30 '+(-42+k*2))
+shape('#714846','M-32 -44 Q-15 -39 1 -48 Q17 -51 21 -40 Q4 -44 -6 -36 Q-23 -31 -32 -44');portraitHead(r)}
+else{
+round(-32,-31,64,62,23,skin)
+shape(gradient(-37,37,'#161429','#392538','#1c152a'),'M-32 15 Q-47 -25 -26 -39 Q-34 -41 -35 -50 Q-15 -43 2 -51 Q37 -52 38 -17 L32 16 L25 11 L21 24 L13 21 Q0 30 -22 23 L-26 11Z')
+if(cop){round(-38,-41,76,39,14,'#14233b');oval(0,-36,41,14,'#263e5c');round(-37,-15,74,6,3,'#0a1324');round(-11,-13,22,5,2,gold)}}
+g.restore()
+if(air){g.save();g.translate(0,-119);g.scale(1.26,1.26);pack();g.restore()}
+g.restore()}
+if(studio)renderPerson();else face(a,b,z,renderPerson)
+}
+function draw(o){
+let a=L*o.l,z=B+o.z-d
+if(z>(lightRender?79:95))return
+if(o.type==='magnet'&&o.z<d-1)return; if(o.type==='magnet'){face(a,1.37+.13*Math.sin(anim*4),z,()=>{
+glow(0,0,1.23,'#ff5d8cce')
+g.rotate(-.29);g.beginPath();g.arc(0,.03,.4,0,Math.PI);g.strokeStyle='#8c1635';g.lineWidth=.34;g.stroke()
+g.beginPath();g.arc(0,0,.4,0,Math.PI);g.strokeStyle='#fb254b';g.lineWidth=.28;g.stroke()
+for(let u of sides){rect(.4*u-.143,-.39,.286,.44,gradient(.4*u-.145,.4*u+.14,'#8b1235','#ff5f58','#e41838'));rect(.4*u-.15,-.63,.3,.245,metal(-.63,.24));rect(.4*u-.15,-.45,.3,.065,'#8fc5ee')}
+});return}
+if(o.pull){let t=clamp(o.pull);a+=(x*L-a)*t;z=B+(Math.max(0,o.z-d))*(1-t)}
+if(o.type==='jet'){face(a,1.42,z,()=>{oval(0,0,.86,.86,'#29deff90');g.scale(.021,.021);pack()});return}
+if(o.type==='coin'){
+if(z>48){oval(...p(a,(o.y||0)+1,z),.32*F/z,.38*F/z,gold);return}
+let yh=o.y||0;if(o.pull)yh+=(alt-yh)*o.pull+Math.sin(o.pull*3.14)*.9
+face(a,yh+1.04,z,()=>{glow(0,0,.76,'#ffbf3977');let w=.17+.2*Math.abs(Math.cos(time*4+o.z*.15));oval(0,0,w+.04,.41,'#e97a10');oval(0,-.03,w,.38,gradient(-w,w,'#ffaf18','#fffbc5','#ffbb18'));oval(0,-.03,w*.78,.3,'#f89c11');g.scale(w/.37,1);text('★',0,.116,.427,'#b35e05');text('★',0,.094,.427,'#fff4b0');oval(-.176,-.281,.067,.036,'#fffbd8')});return}
+if(o.type==='jump'||o.type==='slide'){
+let h=o.type==='jump'?1:2.72
+for(let u of sides){
+box(a+u*1.21,0,z,.16,h,.26,'#605c53','#211f27')
+box(a+u*1.21,0,z-.05,.34,.18,.45,'#302b29','#0e1519','#8c7662')
+for(let j=.3;j<h-.83;j+=.4)box(a+u*1.21,j,z-.012,.18,.21,.27,'#ffb124','#ca682b')}
+box(a,h-.73,z,2.67,.73,.27,vertical(p(0,h,z)[1],p(0,h-.73,z)[1],'#ff6635','#8d1010'),'#982834',cream)
+face(a,h,z,()=>{for(let u of sides){
+for(let i=0;i<3;i++){let m=u*(.49+i*.26);path(cream,[[m,.043],[m+.135,.043],[m-.03,.68],[m-.165,.68]])}
+for(let y of [.08,.64])bolt(u*1.26,y,.033)
+oval(u*1.16,-.065,.102,.102,'#ffdb89');glow(u*1.16,-.065,.3,'#ffc55dbb')}
+text(h===1?'▲':'▼',0,.56,.58,white)})
+ }else{rollingStock(a,z,o.type,o.moving,o.ramp||o.bridge)
+if(o.ramp)incline(o,z)}
+}
+function ui(){
+if(needsSave)saveAccount()
+$('storeBtn').hidden=mode==='run'
+$('pace').hidden=mode!=='run'
+if(muted||mode!=='run')silence(!muted&&mode==='over')
+$('ride').hidden=mode!=='run'
+music.muted=muted
+if(mode==='run')music.play().catch(()=>{});else music.pause()
+
+$('label').hidden=mode!=='home';$('pause').hidden=mode!=='run';$('action').hidden=$('foot').hidden=mode==='run';$('action').innerText=mode==='over'?'↻ RETRY':mode==='paused'?'▶ RESUME':'▶ PLAY'
+$('title').innerHTML=mode==='over'?'CAUGHT!<small>'+Math.floor(d)+' m · '+n+' coins<br>'+roofCoins+' roof coins · Best '+best+' m</small>':mode==='paused'?'PAUSED':''
+$('sound').innerHTML='<svg viewBox="0 0 24 24"><path fill="white" d="M3 9H7L12 5V19L7 15H3Z"/><path d="'+(muted?'M16 9L22 15M16 15L22 9':'M16 8Q20 12 16 16M19 5Q26 12 19 19')+'"/></svg>'
+}
+$('sound').onclick=()=>{muted=!muted;ui();if(!muted){audioReady();playFx('chai',.4)}}
+function item(type,l,z,extra={}){let o={type,l,z,len:({train:16,truck:6.6,car:2.6})[type]||0,h:({train:3.86,truck:3.85,car:2.35})[type]||0,...extra};items.push(o);return o}
+function intro(){
+let i=serial++,lane=i<3?0:Math.floor(Math.random()*3)-1,other=(lane+2)%3-1,third=-lane-other
+if(i%6===0||i%6===4){
+item('magnet',lane,next-17)
+for(let k=0;k<6;k++)for(let side of [other,third])item('coin',side,next-14+k*2,{y:1+k*.28})
+}
+if(i%6===2){
+item('jet',lane,next,{end:next+99})
+for(let k=1;k<=23;k++)item('coin',lane,next+4*k,{y:Math.min(7,k*4.2),sky:true})
+for(let k=0;k<3;k++){item(['train','jump','slide'][k],lane,next+21+k*29);item(k===1?'truck':'car',other,next+21+k*29)}
+next+=123;return}
+if(i%6===0||i%6===1||i%6===4){
+let o=item(i%6===1?'truck':'train',lane,next,{ramp:true})
+for(let k=-12;k<=o.len;k+=3)item('coin',lane,next+k,{y:o.h*clamp((k+12)/12),roof:k>=0})
+if(i%6===1||i===0)item('train',other,next+39,{moving:true,target:next+1})
+else item('truck',other,next+1);if(i>2)item('jump',third,next+4)
+next+=o.len+30
+}else{
+item(i%6===3?'jump':'slide',lane,next)
+item('train',other,next+38,{moving:true,target:next})
+for(let k=-2;k<=4;k++)item('coin',third,next+k*3)
+next+=36}
+}
+function start(){
+audioReady()
+let fresh=mode!=='paused'
+if(fresh){
+silence();resetCourse();runNumber++;lastFx.carveTime=-2;nextSpeech=0;nearPass=0;resetDeck()
+magnet=turn=duck=velocity=camX=anim=spark=d=n=l=x=j=s=board=cool=alt=vy=cam=inv=jetEnd=phase=ground=roofCoins=serial=alertTime=0;copX=-.36;items=[];next=26;music.currentTime=0
+for(let k=3;k<8;k+=3)item('coin',0,k)}
+mode='run';samples=elapsed=quickWindows=0;backdrop=null;resize();ui();if(fresh){effect('start',.33);quip('start')}}
+$('action').onclick=start
+$('pause').onclick=()=>{mode='paused';ui()}
+function gameBack(){
+ if($('wardrobe').open){$('leaveShop').click();return}
+ if($('sounds').open){$('closeSounds').click();return}
+ if(mode==='run')$('pause').click();else if(mode==='paused')start();else if(mode==='over'){mode='home';d=cam=0;resize();ui()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)window.onblur()})
+onblur=()=>{gesture=null;if(mode==='run')$('pause').click();else silence()}
+$('ride').onclick=()=>{if(mode==='run'&&!cool&&!board&&!fly()){board=10;cool=24;resetDeck();effect('mount',.48);quip('board')}}
+function input(k){
+if(mode!=='run'){if([' ','Enter','p'].includes(k)||mode==='paused'&&k==='Escape')start();return}
+if(k==='ArrowLeft'||k==='a')l=Math.max(-1,l-1)
+if(k==='ArrowRight'||k==='d')l=Math.min(1,l+1)
+if(k==='b'||k==='B')$('ride').click()
+if(['ArrowUp',' ','w'].includes(k)&&!fly()&&alt<=ground+.06&&vy<=0){vy=9.9;s=0;if(board){skateState.trick=true;effect('pop',.63)}else effect('jump',.29)}
+if(['ArrowDown','s'].includes(k)&&!fly()){if(!s)effect('slide',.33);s=.78;vy=-15}
+if(['Escape','p'].includes(k))$('pause').click()}
+onkeydown=e=>{
+ if($('wardrobe').open||$('sounds').open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.target?.tagName==='BUTTON'&&e.key==='Enter')return
+ if(e.key.startsWith('Arrow')||e.key===' '||e.key==='Enter')e.preventDefault()
+ if(!e.repeat)input(e.key.length===1?e.key.toLowerCase():e.key)
+}
+// Fire a swipe at its threshold, before lift-off. Capture only the first finger.
+let gesture=null
+c.onpointerdown=e=>{
+ if(mode!=='run'||gesture||e.isPrimary===false||e.button!==0)return
+ gesture={id:e.pointerId,x:e.clientX,y:e.clientY}
+ try{c.setPointerCapture(e.pointerId)}catch{}
+}
+function readSwipe(e,released){
+ if(!gesture||e.pointerId!==gesture.id)return
+ const a=e.clientX-gesture.x,b=e.clientY-gesture.y,delta=Math.max(Math.abs(a),Math.abs(b))
+ if(!released&&delta<Math.min(26,Math.max(14,innerWidth*.045)))return
+ gesture=null
+ if(mode==='run')input(delta<12?'ArrowUp':Math.abs(a)>Math.abs(b)?a>0?'ArrowRight':'ArrowLeft':b>0?'ArrowDown':'ArrowUp')
+}
+c.onpointermove=e=>readSwipe(e,false)
+c.onpointerup=e=>readSwipe(e,true)
+c.onlostpointercapture=c.onpointercancel=e=>{if(gesture?.id===e.pointerId)gesture=null}
+function update(dt){
+let oldDist=d,oldTurn=turn,speed=speedAt(d);updatePace(dt)
+spark=Math.max(0,spark-dt);d+=dt*speed;phase+=dt*(9.7+speed*.185);anim+=dt;magnet=Math.max(0,magnet-dt)
+for(let o of items)if(o.moving){
+o.z=o.target+clamp((o.target-d)*.68,-19,o.reach||38)
+if(!o.warn&&o.z-d<34&&Math.abs(o.l-x)<.56){o.warn=true;effect('warn',.44);quip('train')}
+}
+while(next<d+115)spawn()
+velocity+=(490*(l-x)-39*velocity)*dt
+x+=dt*velocity
+if(Math.abs(l-x)<.001&&Math.abs(velocity)<.05){x=l;velocity=0}
+turn+=(clamp(velocity*.09,-1,1)-turn)*dt*17
+if(board&&!fly()&&!skateState.wasUp&&Math.abs(turn)>.36&&Math.abs(oldTurn)<=.36&&anim-(lastFx.carveTime??-2)>.76){effect('carve',.2);lastFx.carveTime=anim}
+if(Math.floor(oldDist/150)!==Math.floor(d/150))effect('milestone',.31)
+if(Math.floor(oldDist/56)!==Math.floor(d/56))quip('milestone')
+duck=clamp(duck+(s>.14?dt/.12:-dt/.14))
+camX+=(x-camX)*dt*15
+copX+=(x+(x>0?-.36:x<0?.36:-.36)-copX)*dt*5
+s=Math.max(0,s-dt);board=Math.max(0,board-dt);cool=Math.max(0,cool-dt);inv=Math.max(0,inv-dt);alertTime=Math.max(0,alertTime-dt)
+let oldGround=ground;ground=0
+for(let o of items){
+let q=d-o.z
+if(Math.abs(o.l-x)>.49||!o.len||o.broken)continue
+if(o.ramp&&q>=-12&&q<0){let h=(q+12)/12*o.h;if(h<=alt+.34)ground=h}
+if(q>=-.35&&q<=o.len&&alt>=o.h-.32&&(!o.ramp||q>=0))ground=o.h}
+if(fly()){alt=Math.min(7,alt+dt*speed*1.05);vy=0}
+else{
+if(alt<=oldGround+.01&&vy<=0&&ground>=oldGround-.25)alt=ground
+vy-=dt*26;alt+=vy*dt
+if(alt<=ground){alt=ground;vy=0}}
+rideStep(dt)
+if(ground>=3.7&&oldGround<3.7){
+ effect('roof',.38)
+
+}
+cam+=((fly()?alt:Math.min(alt,Math.max(ground,alt-1.8)))-cam)*Math.min(1,dt*10)
+for(let o of items){
+let delta=d-o.z
+if(!o.passed&&o.len&&delta>=-.9&&Math.abs(o.l-x)>.54&&Math.abs(o.l-x)<1.5&&!fly()){
+ o.passed=true
+ if(anim>nearPass){
+ nearPass=anim+2.7
+ if(o.type==='car')effect('car',.4)
+ if(o.type==='truck')effect('truck',.34)
+ if(o.moving){effect('pass',.31);quip('train')}
+ }
+}
+if(o.type==='coin'&&!o.hit&&(!o.sky||fly())&&(o.pull||magnet>0&&delta>=-9&&delta<.4)){
+o.pull=(o.pull||0)+dt*3.65
+if(o.pull>=1){o.hit=true;n++;bankCoin();spark=.24;if(o.roof&&++roofCoins===5)quip('roof');pickupSound()}
+continue}
+if(o.hit||o.broken||delta<-.35||delta>o.len+.48||Math.abs(o.l-x)>.51)continue
+if(o.type==='coin'){
+if(Math.abs(alt-(o.y||0))<1.36){o.hit=true;n++;bankCoin();spark=.24;if(o.roof&&++roofCoins===5)quip('roof');pickupSound()}
+continue}
+if(o.type==='magnet'){if(alt<2){magnet=10;o.hit=true;effect('magnet',.44);quip('magnet')}continue}
+if(o.type==='jet'){if(alt<2){jetEnd=o.end;o.hit=true;s=0;effect('fly',.4);quip('fly')}continue}
+if(fly()||inv>0)continue
+if(o.len&&alt>=o.h-.35||o.type==='jump'&&alt>.84||o.type==='slide'&&(s||alt>2.75))continue
+if(board){board=0;inv=2;alertTime=1.25;o.broken=true;effect('saved',.5);effect('break',.24);quip('save');continue}
+mode='over';best=Math.max(best,Math.floor(d));try{localStorage.lahoreBest=best}catch{}ui();effect('end',.36);quip('end');break}
+items=items.filter(o=>o.z>d-26&&!o.hit&&!o.broken)
+}
+let backdrop,backW=0,backH=0
+let lastDraw='',previousW=0,previousH=0,mask;function frame(t){
+if((mode==='paused'||mode==='over')&&lastDraw===mode&&W===previousW&&H===previousH){time=t/1000;requestAnimationFrame(frame);return}
+lastDraw=mode
+if($('wardrobe').open||$('sounds').open||document.hidden){time=t/1000;requestAnimationFrame(frame);return}
+let dt=Math.max(0,Math.min(.08,t/1000-time));time=t/1000
+if(mode==='run')adjustQuality(dt)
+while(dt>0&&mode==='run'){let step=Math.min(dt,.015);update(step);dt-=step}
+ambience();home=mode==='home';$('logo').hidden=!home
+let narrow=clamp((1.1-W/H)/.65)
+F=Math.min(H*.88,W*(home?.93:1.01));Y=H*(home?.414:.235+.093*narrow)
+let base=home?2.64+narrow*.42:4.35+1.95*narrow
+C=base+cam;B=F*base/((home?.749:.71)*H-Y);A=home?0:camX*2.27
+if(home){
+ if(!backdrop||W!==backW||H!==backH){
+ backW=W;backH=H;backdrop=document.createElement('canvas');backdrop.width=W;backdrop.height=H
+ let original=g;g=backdrop.getContext('2d',{alpha:false,willReadFrequently:true})
+ streets()
+ let z=Math.max(B+.94,F*5.2/(W*.493),F*1.8/(H*.188));rollingStock(-L,z,'truck');rollingStock(L,z,'train');shadow(0,0,B);g=original}
+ g.drawImage(backdrop,0,0)
+ person(0,0,B)}
+else{
+streets()
+let objects=items.slice().sort((a,b)=>b.z-a.z)
+for(let o of objects)if(!o.pull&&!o.roof&&(!o.sky||fly())){
+if(o.len&&o.z+o.len<d)g.globalAlpha=clamp(1-(d-o.z-o.len)/3)
+if(g.globalAlpha>0)draw(o)
+g.globalAlpha=1
+}
+for(let o of objects)if((o.roof&&o.z>=d-.5)||o.pull)draw(o)
+if(!fly()){
+ if(board)face(x*L,ground,B,()=>{g.save();g.rotate(.26);g.globalAlpha=clamp(1-(alt-ground)*.43,.18,1);oval(0,.015,.76,.143,'#20131c76');g.restore()})
+ shadow(x*L,ground,B)
+}
+if(magnet>0)face(x*L,alt+1,B,()=>{glow(0,0,1.47,'#47e9ff66');for(let i=0;i<6;i++){let w=anim*4+i*1.047;oval(.81*Math.cos(w),.26*Math.sin(w),.038,.038,'#c4ffff')}})
+model(x*L,alt,B)
+if(spark>0)face(x*L,alt+1.15,B,()=>{
+let t=1-spark/.24
+for(let i=0;i<7;i++){let u=i*6.283/7,r=.53+t*.48;text('✦',Math.cos(u)*r,Math.sin(u)*r-t*.46,.23*(1-t),gold)}})
+if(!fly()&&alt<2.6&&cam<2.6){
+g.save();g.globalAlpha=clamp(1-Math.max(alt-1,0)/1.6)
+shadow(copX*L,0,B*.718);model(copX*L,0,B*(mode==='over'?.87:.718),true);g.restore()}
+}
+if(mode==='run'&&magnet>0){
+let h=Math.min(H*.029,W*.045),w=Math.min(W*.322,H*.205),a=X-w/2;g.save();if(W/H<.85)g.translate(0,H*.053)
+round(a,H*.032,w,h*1.57,h*.4,'#13244eee')
+text('MAGNET  '+Math.ceil(magnet)+'s',X,H*.032+h,h*.65,'#ffdb65')
+round(a+w*.05,H*.032+h*1.18,w*.9*magnet/10,h*.15,.07*h,'#4bffed');g.restore()}
+if(!mask||W!==previousW||H!==previousH){previousW=W;previousH=H;mask=document.createElement('canvas');mask.width=W;mask.height=H;let old=g;g=mask.getContext('2d');let vig=g.createRadialGradient(X,H*.44,Math.min(W,H)*.33,X,H*.44,Math.hypot(X,H*.6))
+vig.addColorStop(0,'#160f2100');vig.addColorStop(1,'#1509167d');rect(0,0,W,H,vig);g=old}
+g.drawImage(mask,0,0)
+if(mode==='over'||mode==='paused')rect(0,0,W,H,'#180f3088')
+updateLabel('stats',home?'★ BEST '+best+' m':'● '+n+'  |  '+Math.floor(d)+' m')
+updateLabel('notice',mode!=='run'?'':alertTime?'Board saved you!':items.some(o=>o.moving&&Math.abs(o.l-x)<.56&&o.z>d&&o.z<d+34)?'⚠  Oncoming train!':fly()?'JETPACK  ·  '+Math.ceil(jetEnd-d)+' m':items.some(o=>o.bridge&&Math.abs(o.l-x)<.5&&ground>3.6&&o.z>d+5&&o.z-d<20)?'↑  Jump the gap':stageTime>0?courses[stage]+'  ·  Level '+(stage+1):ground>3.7?'ROOFTOP  ★  '+roofCoins:d<9?'Grab the magnet!':d<14?'Follow the green ramp':items.some(o=>o.type==='jet'&&o.z>d&&o.z<d+28)?'Grab the jetpack!':'')
+updateLabel('ride',fly()?'Flying':board?(skateState.trick?'Kickflip!': 'Board · '+Math.ceil(board)+'s'):cool?'Ready in '+Math.ceil(cool)+'s':matchMedia('(pointer:coarse)').matches?'Skateboard':'Skateboard · B')
+$('ride').disabled=!!(cool||fly())
+requestAnimationFrame(frame)}
+makeMaterials();installPads();setupStore();ui();requestAnimationFrame(frame)
+</script></html>
